@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lista de Alunos - Personal Trainer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecec",
+                        "secondary": "#111818",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102222",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c2c",
+                        "accent-teal": "#13ecec",
+                        "text-primary": "#111818",
+                        "text-secondary": "#618989",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-primary min-h-screen flex overflow-hidden">
+    <!-- Sidebar -->
+    <aside
+        class="w-64 bg-surface-light border-r border-slate-200 hidden md:flex flex-col h-screen sticky top-0 shrink-0 z-20">
+        <div class="p-6 pb-2">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border-2 border-slate-100"
+                    data-alt="Profile picture of a fit personal trainer smiling"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDhHgYWflZaTiAXj-QSSaiQvIvNX7Lgy5AioWzdPoWeovvBRowBWUE7Ih44POrnm4U5lLL51HxdafD5e_YYTL_68YuMGBIjwjk8cwBqB5FFyWdtrn_NO-hzwUFJH4I8cwg5blqg01QHpGO9lije55lVu3JQvrZ3B5tHCkVh4_tLoM4lyHDr1_XBinnYcBfSP7wu-fpnf4L2fHfdSs9zVfsYqIjZk5vA7EK9ed7eIFud4Y6oPmN52VRWjwJWxVQ85Wng56-nwJKrrdZ4");'>
+                </div>
+                <div class="flex flex-col overflow-hidden">
+                    <h1 class="text-secondary text-base font-bold leading-tight truncate">Personal Trainer</h1>
+                    <p class="text-text-secondary text-sm font-normal truncate">Gestão Fitness</p>
+                </div>
+            </div>
+            <nav class="flex flex-col gap-2">
+                <a class="flex items-center gap-4 px-4 py-3 text-text-secondary hover:bg-slate-50 hover:text-text-primary rounded-xl transition-colors group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 bg-primary/10 text-primary rounded-xl transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined fill-current">group</span>
+                    <span class="text-sm font-bold">Alunos</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 text-text-secondary hover:bg-slate-50 hover:text-text-primary rounded-xl transition-colors group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">fitness_center</span>
+                    <span class="text-sm font-medium">Treinos</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 text-text-secondary hover:bg-slate-50 hover:text-text-primary rounded-xl transition-colors group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">payments</span>
+                    <span class="text-sm font-medium">Financeiro</span>
+                </a>
+                <a class="flex items-center gap-4 px-4 py-3 text-text-secondary hover:bg-slate-50 hover:text-text-primary rounded-xl transition-colors group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">settings</span>
+                    <span class="text-sm font-medium">Configurações</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto p-6 border-t border-slate-100">
+            <button
+                class="flex items-center gap-3 text-text-secondary hover:text-red-500 transition-colors w-full px-4 py-2">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Sair</span>
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto bg-background-light relative w-full">
+        <!-- Top Navigation Bar (Mobile only essentially, but structurally keeps consistency) -->
+        <header
+            class="sticky top-0 z-10 bg-background-light/95 backdrop-blur-sm px-6 py-4 md:px-10 md:py-6 flex flex-col gap-6 border-b border-transparent md:border-none">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-secondary tracking-tight">Seus Alunos</h2>
+                    <p class="text-text-secondary text-base md:text-lg mt-1 font-light">Gerencie o progresso e o status
+                        de cada um.</p>
+                </div>
+                <button
+                    class="hidden md:flex items-center justify-center gap-2 bg-primary hover:bg-teal-400 text-secondary px-6 py-3 rounded-xl font-bold text-base shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5 ring-2 ring-primary/50 focus:ring-4 outline-none">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Aluno</span>
+                </button>
+            </div>
+            <!-- Search and Filter Bar -->
+            <div class="flex flex-col lg:flex-row gap-4 w-full mt-2">
+                <!-- Search Input -->
+                <div class="relative flex-1 group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span
+                            class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                    </div>
+                    <input aria-label="Buscar aluno"
+                        class="block w-full pl-12 pr-4 py-4 bg-white border-0 rounded-2xl text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-primary focus:bg-white shadow-sm text-lg transition-all"
+                        placeholder="Buscar aluno por nome..." type="text" />
+                </div>
+                <!-- Mobile Add Button -->
+                <button
+                    class="md:hidden w-full flex items-center justify-center gap-2 bg-primary text-secondary px-6 py-4 rounded-2xl font-bold text-lg shadow-sm">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Novo Aluno</span>
+                </button>
+            </div>
+            <!-- Filter Chips -->
+            <div class="flex flex-wrap gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                <button
+                    class="px-5 py-2.5 rounded-full bg-secondary text-white font-medium text-sm md:text-base border border-secondary shadow-sm transition-transform hover:scale-105 focus:ring-2 focus:ring-offset-2 focus:ring-secondary">
+                    Todos
+                </button>
+                <button
+                    class="px-5 py-2.5 rounded-full bg-white text-slate-600 font-medium text-sm md:text-base border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors focus:ring-2 focus:ring-primary">
+                    Ativos
+                </button>
+                <button
+                    class="px-5 py-2.5 rounded-full bg-white text-slate-600 font-medium text-sm md:text-base border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors focus:ring-2 focus:ring-primary">
+                    Inativos
+                </button>
+                <button
+                    class="px-5 py-2.5 rounded-full bg-white text-amber-600 font-medium text-sm md:text-base border border-slate-200 hover:bg-orange-50 hover:border-orange-200 transition-colors focus:ring-2 focus:ring-amber-500">
+                    Vencendo
+                </button>
+                <button
+                    class="px-5 py-2.5 rounded-full bg-white text-red-600 font-medium text-sm md:text-base border border-slate-200 hover:bg-red-50 hover:border-red-200 transition-colors focus:ring-2 focus:ring-red-500">
+                    Pendentes
+                </button>
+            </div>
+        </header>
+        <!-- Student Cards Grid -->
+        <div class="px-6 md:px-10 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+                <!-- Card 1: Active -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Mariana Silva"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50"
+                                    data-alt="Close up portrait of a young woman smiling"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDHk1Mfqzkl4bjxhw9bf4Yw6LpfdbOl3FSUipP7sNy132EI6LlNK9Lo-qlnfpXaYbs8kTDmRXs0UE0jqRkU5jJxBVHLqW0XDWiN8VEvYmz6FLvSxW_JNy1txqaCiBs0w6o19yPoay1muQz-O96TDOKsodgy3FiZheh6n0nhEpaASPF7atCTRDnIEwL3taMYeDGChCbD951p0QJskAna_y8nKeJZxKgId69lTs8Ki-knOcN43pfqKD4WJ3HBMMvp9Z-NEp5prmn7hn6" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"
+                                    title="Status: Em dia"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors">
+                                    Mariana Silva</h3>
+                                <p class="text-sm text-text-secondary font-medium">Plano Mensal</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Mariana Silva"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-primary">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Próximo
+                                    Treino</span>
+                                <span class="text-sm font-bold text-slate-700">Amanhã, 08:00</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn">
+                            <div
+                                class="bg-white p-2 rounded-lg shadow-sm text-secondary group-hover/btn:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Hipertrofia A</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined ml-auto text-slate-300 group-hover/btn:text-primary">chevron_right</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 2: Warning -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Carlos Mendez"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50"
+                                    data-alt="Close up portrait of a man looking focused"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJF--_yFMiyRJcOCro8patJdWMPOy2nb7HXPVW_cc7tzCiwJ6_0nq-sq296TQhsIwDucpfNWRwKtftFOhffsQeRGF1byaJILxl_xufZT3Y24heje8OF4oxcDlfU7R9KE6COLWEs81UYib8Uk7nP8WRv79dCFapbwvI3NuCrtXfSLpT_XE6CHpg9BOs3fF2Jb45YgOu6Ym9_pxuixfDzkG0XzFcmyIWjFwtvPCc70mPasDIxCGQHXj0nPKRvlHOezAS70r5e0HnYkMb" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-amber-400 border-2 border-white rounded-full"
+                                    title="Status: Pagamento Pendente"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors">
+                                    Carlos Mendez</h3>
+                                <p class="text-sm text-amber-600 font-medium">Pagamento Pendente</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Carlos Mendez"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-primary">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Próximo
+                                    Treino</span>
+                                <span class="text-sm font-bold text-slate-700">Hoje, 18:30</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn">
+                            <div
+                                class="bg-white p-2 rounded-lg shadow-sm text-secondary group-hover/btn:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Perda de Peso</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined ml-auto text-slate-300 group-hover/btn:text-primary">chevron_right</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 3: Inactive/Problem -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Ana Souza"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50 grayscale opacity-80"
+                                    data-alt="Portrait of a woman with curly hair"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC603O2natrgUk3CUNWFbNpGS0WMhDMk-didjD9js8iqLeSEefpOQ2RFY1nHfT28mHGeH8V0d7j47C7fTDQ2Xl4qY8O7neg8vQei9hCC2TgOzWG2l1LH3o1S4WroZKKHXfHf7zforl5ThLlMdVT_u84pEivnZd6Tvxlautp48MbAWNWiimqQIFAI6Nbrqjm1WpllRmD3Jmp2ycag16acQXfuRjlZ3Je_4pyANZGbZQ52QeIGcovHmyAuMXQ2EFuqn11VPMDwy38d56i" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-slate-400 border-2 border-white rounded-full"
+                                    title="Status: Inativo"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-slate-500">Ana Souza</h3>
+                                <p class="text-sm text-slate-400 font-medium">Inativa há 15 dias</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Ana Souza"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-red-50 rounded-xl border border-red-100">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-red-500">
+                                <span class="material-symbols-outlined text-[20px]">warning</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-red-400 uppercase tracking-wide">Atenção</span>
+                                <span class="text-sm font-bold text-red-700">Plano Vencido</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn opacity-60">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-secondary">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Resistência</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 4: Active -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Pedro Santos"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50"
+                                    data-alt="Portrait of a smiling man with a beard"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdoC-X5MpNUGjw-jbEgaJtWAiRZvy0A38HpcXqhY8Hm-JiyojxkV3wbmqB98koUUjhwWikw_cGkt3J9kVfS1IRF8b1gjoIyOhBTHnITlzMwx-MlsFycqD_6_1hDQWXk_A6hzR2t4Z2NA6XcEZh0fvCvjueFjbfFQ6NzexZjclMBjhmAfOCAP5Y3cDEajF1_pDIVWSbIL2peOwJeavr8Ds4jGdryACAWM0lYfUByxf1A-gp01INaTrPJTUHUZKzfAE4051Uy7oFT55z" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"
+                                    title="Status: Em dia"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors">
+                                    Pedro Santos</h3>
+                                <p class="text-sm text-text-secondary font-medium">Plano Trimestral</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Pedro Santos"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-primary">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Próximo
+                                    Treino</span>
+                                <span class="text-sm font-bold text-slate-700">Segunda, 07:00</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn">
+                            <div
+                                class="bg-white p-2 rounded-lg shadow-sm text-secondary group-hover/btn:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Força Pura</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined ml-auto text-slate-300 group-hover/btn:text-primary">chevron_right</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 5: Active -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Juliana Costa"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50"
+                                    data-alt="Portrait of a smiling woman"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDy4IdgINdjMkNPZ4r3M9XunyUPDs2gMoHPR6CUdqlVBASnwi_jZJ4Sz8vq1MpowSdNHq4bLD19EbHI5qpA7uYe2nNU2G_xZryvK0pOwitj0cIjKsOwY_sUarflQynVAq7pCnyFRCN4gsPdyKAWmRlawVvVrVg2DtEMSkz1IA_1m9p9IZpkcOxA0XigtNc-knTsx5qB20LJYzHQOkBw84y7KD91jxpq12-seOykEZed8gcy0oTuYF_3MnAdv9xS1CqB-XhCet24FuG" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"
+                                    title="Status: Em dia"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors">
+                                    Juliana Costa</h3>
+                                <p class="text-sm text-text-secondary font-medium">Plano Semestral</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Juliana Costa"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-primary">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Próximo
+                                    Treino</span>
+                                <span class="text-sm font-bold text-slate-700">Quarta, 19:00</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn">
+                            <div
+                                class="bg-white p-2 rounded-lg shadow-sm text-secondary group-hover/btn:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Condicionamento</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined ml-auto text-slate-300 group-hover/btn:text-primary">chevron_right</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 6: Warning -->
+                <article
+                    class="bg-surface-light rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(6,81,237,0.1)] hover:shadow-[0_8px_24px_-6px_rgba(6,81,237,0.15)] border border-slate-100 transition-all duration-200 flex flex-col gap-4 group cursor-pointer focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex items-start justify-between">
+                        <div class="flex gap-4">
+                            <div class="relative">
+                                <img alt="Portrait of Roberto Dias"
+                                    class="w-16 h-16 rounded-full object-cover border-2 border-slate-50"
+                                    data-alt="Portrait of a young man with short hair"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTeIHbuBzsSfQIrig9E0XSUdkHeGb3hxFLNBbzd8wZXG1dCKki-FCW4ptwaNSGM-1MtYSmQYdQTir1ZErSRrJ5WP92B_WK34YihhGTg4wMrqg6IZCW__cOyoP448BP3Ok-kAeyxZerKW5xLWYgAneKP6b1ddnC6ZaWmRgrZzFfAiA9a4XSgexrlSX2C1Kqj11xs2Xc6D9_f_kT5IUxxcvN4tfFJcQJ2qUnZRGH_ryVsA2k7jwl8rRkBHzqcl9_hK5q5vYDR_9QrTIk" />
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-amber-400 border-2 border-white rounded-full"
+                                    title="Status: Mensalidade Próxima"></div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-secondary group-hover:text-primary transition-colors">
+                                    Roberto Dias</h3>
+                                <p class="text-sm text-amber-600 font-medium">Renova em 3 dias</p>
+                            </div>
+                        </div>
+                        <button aria-label="Opções para Roberto Dias"
+                            class="text-slate-300 hover:text-primary p-2 rounded-full hover:bg-slate-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="h-px bg-slate-100 w-full my-1"></div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                            <div class="bg-white p-2 rounded-lg shadow-sm text-primary">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Próximo
+                                    Treino</span>
+                                <span class="text-sm font-bold text-slate-700">Sem agendamento</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-primary/5 transition-colors group/btn">
+                            <div
+                                class="bg-white p-2 rounded-lg shadow-sm text-secondary group-hover/btn:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Foco
+                                    Atual</span>
+                                <span class="text-sm font-bold text-slate-700">Funcional</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined ml-auto text-slate-300 group-hover/btn:text-primary">chevron_right</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <!-- Add Button FAB (Floating Action Button) for Mobile - Extra accessibility -->
+        <div class="md:hidden fixed bottom-6 right-6 z-50">
+            <button aria-label="Adicionar novo aluno"
+                class="flex items-center justify-center w-16 h-16 bg-primary text-secondary rounded-full shadow-lg hover:bg-teal-400 transition-colors focus:ring-4 focus:ring-primary/50 outline-none">
+                <span class="material-symbols-outlined text-3xl">add</span>
+            </button>
+        </div>
+    </main>
+</body>
+
+</html>
